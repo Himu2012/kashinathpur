@@ -16,7 +16,21 @@ def fetch(extra):
     r.raise_for_status()
     return r.json()['features']
 
+def send(info, creds, title, body):
+    url = 'https://fcm.googleapis.com/v1/projects/%s/messages:send' % info['project_id']
+    msg = {'message': {'topic': 'quake', 'data': {'title': title, 'body': body},
+           'android': {'priority': 'HIGH', 'ttl': '600s'}}}
+    return requests.post(url, headers={'Authorization': 'Bearer ' + creds.token}, json=msg, timeout=30)
+
 def main():
+    if os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch':
+        info = json.loads(os.environ['FCM_SERVICE_ACCOUNT'])
+        creds = service_account.Credentials.from_service_account_info(
+            info, scopes=['https://www.googleapis.com/auth/firebase.messaging'])
+        creds.refresh(google.auth.transport.requests.Request())
+        r = send(info, creds, 'পরীক্ষা: ভূমিকম্প অ্যালার্ম', 'এটি পরীক্ষামূলক বার্তা। অ্যালার্ম ঠিক আছে।')
+        print('TEST', r.status_code, r.text[:300])
+        return
     st = json.load(open(STATE))
     seen = set(st.get('seen', []))
     events = {}
