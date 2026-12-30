@@ -5,7 +5,7 @@ from google.oauth2 import service_account
 # বাংলাদেশ ও আশেপাশের এলাকা: যেকোনো মাত্রা >= BD_MIN; বিশ্বের যেকোনো জায়গা >= WORLD_MIN
 BD = dict(minlatitude=20.4, maxlatitude=26.8, minlongitude=87.8, maxlongitude=92.8)
 BD_MIN = float(os.environ.get('BD_MIN', 2.5))
-WORLD_MIN = float(os.environ.get('WORLD_MIN', 6.0))
+WORLD_MIN = float(os.environ.get('WORLD_MIN', 2.5))
 STATE = os.path.join(os.path.dirname(__file__), 'state.json')
 BASE = 'https://earthquake.usgs.gov/fdsnws/event/1/query'
 
